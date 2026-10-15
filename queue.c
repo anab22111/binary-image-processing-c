@@ -2,6 +2,14 @@
 
 #include "queue.h"
 
-int main(){
-    return 0;
+Queue init_queue(Queue* q){
+
+    // at the beginning queue is empty
+    q->head = 0;
+    q->tail = 0;
+    q->num_of_elem = 0;
+
+    return *q;
 }
+
+

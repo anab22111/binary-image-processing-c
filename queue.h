@@ -18,8 +18,10 @@ typedef struct queue{
     Pixel pixels[MAX_QUEUE_LEN];
     int_least32_t head;
     int_least32_t tail;
+    int_least32_t num_of_elem;
 }Queue;
 
 Queue init_queue(Queue* q);
 void push_queue(Queue* q, Pixel p);
 Pixel pop_queue(Queue* q);
+int is_empty(Queue *q);
