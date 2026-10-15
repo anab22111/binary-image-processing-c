@@ -1,0 +1,25 @@
+#ifndef QUEUE_H
+#define QUEUE_H
+#endif
+#include <inttypes.h>
+
+#define HIGHT 10
+#define WIDTH 10
+#define MAX_QUEUE_LEN (HIGHT * WIDTH)
+
+// elements of queue
+typedef struct pixel{
+    int_least32_t x;
+    int_least32_t y;      // x and y coordinates of pixel
+    int_least8_t length;   
+}Pixel;
+
+typedef struct queue{
+    Pixel pixels[MAX_QUEUE_LEN];
+    int_least32_t head;
+    int_least32_t tail;
+}Queue;
+
+Queue init_queue(Queue* q);
+void push_queue(Queue* q, Pixel p);
+Pixel pop_queue(Queue* q);
