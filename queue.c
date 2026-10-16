@@ -1,4 +1,4 @@
-// napraviti modul koji predstavlja red. MOdul izvesti kao staticku biblioteku
+// Napraviti modul koji predstavlja red. MOdul izvesti kao staticku biblioteku.
 
 #include "queue.h"
 
@@ -42,8 +42,4 @@ bool is_empty(Queue *q){
         empty = true;
     }
     return empty;
-}
-
-int main(){
-    return 0;
 }
