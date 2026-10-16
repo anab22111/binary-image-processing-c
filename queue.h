@@ -2,6 +2,7 @@
 #define QUEUE_H
 #endif
 #include <inttypes.h>
+#include <stdbool.h>
 
 #define HIGHT 10
 #define WIDTH 10
@@ -19,9 +20,10 @@ typedef struct queue{
     int_least32_t head;
     int_least32_t tail;
     int_least32_t num_of_elem;
+    //int_least32_t max_len;  ????
 }Queue;
 
 Queue init_queue(Queue* q);
 void push_queue(Queue* q, Pixel p);
 Pixel pop_queue(Queue* q);
-int is_empty(Queue *q);
+bool is_empty(Queue *q);
