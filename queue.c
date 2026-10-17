@@ -21,7 +21,6 @@ void push_queue(Queue* q, Pixel p){
     // increase tail and increase num of elements in queue
     q->tail = (q->tail + 1) % MAX_QUEUE_LEN;
     q->num_of_elem++;   
-    printf("ubacen el (%d, %d), br el:  %d\n", p.x, p.y, q->num_of_elem); 
 }
 
 Pixel pop_queue(Queue* q){

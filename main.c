@@ -112,7 +112,7 @@ int main(){
 
     find_longest_line();
 
-    printf("Longest line %d pixels long\n", max_len);
+    printf("\nLongest line is %d pixels long.\n", max_len);
 
     return 0;
 }
