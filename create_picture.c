@@ -1,10 +1,7 @@
 #include <stdio.h>
 #include <assert.h>
 #include<inttypes.h>
-
-#define HEIGHT 5
-#define WIDTH 5
-#define FILE_NAME "picture.bin"
+#include "config.h"
 
 void create_bin_picture(){
     int_least8_t picture[HEIGHT][WIDTH] = {

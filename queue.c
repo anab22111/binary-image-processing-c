@@ -1,8 +1,8 @@
 // Napraviti modul koji predstavlja red. MOdul izvesti kao staticku biblioteku.
 
 #include "queue.h"
-#include <assert.h>
 #include <stdio.h>
+#include <assert.h>
 
 void init_queue(Queue* q, void* buf, size_t elem_size, size_t capacity){
     q->buffer = buf;

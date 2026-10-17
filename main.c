@@ -1,22 +1,17 @@
 #include "queue.h"
-#include <assert.h>
-#include <stddef.h>
+#include "config.h"
 #include <stdio.h>
-
-// mozda ovde extern?
-#define FILE_NAME "picture.bin"
-#define HEIGHT 5
-#define WIDTH 5
+#include <assert.h>
 
 // elements of queue
 typedef struct pixel{
-    int_least32_t x;
-    int_least32_t y;      // x and y coordinates of pixel
+    coord_t x;
+    coord_t y;      // x and y coordinates of pixel
 }Pixel;
 
 static int_least8_t picture[HEIGHT][WIDTH];
 static int_least8_t visited[HEIGHT][WIDTH];
-static int_least32_t max_len = 0;
+static len_t max_len = 0;
 static Queue queue;
 
 void load_picture(){
@@ -30,6 +25,7 @@ void load_picture(){
         assert(elements_read == HEIGHT * WIDTH);
 	}
 
+    fclose(file);
 }
 
 int_least32_t bfs(int x, int y){
@@ -46,7 +42,7 @@ int_least32_t bfs(int x, int y){
     visited[x][y] = 1;
 
     // is_empty?
-    while(queue.num_of_elem != 0){
+    while(!is_empty(&queue)){
         // take first element from queue
         Pixel current_p;
         bool result = pop_queue(&queue, &current_p);
@@ -120,7 +116,7 @@ int main(){
 
     find_longest_line();
 
-    printf("\nLongest line is %d pixels long.\n", max_len);
+    printf("\nLongest line is %" PRINT_LEN " pixels long.\n", max_len);
 
     return 0;
 }
