@@ -1,29 +1,31 @@
 // Napraviti modul koji predstavlja red. MOdul izvesti kao staticku biblioteku.
 
 #include "queue.h"
+#include <assert.h>
+#include <stdio.h>
 
-Queue init_queue(Queue* q){
+void init_queue(Queue* q){
 
     // at the beginning queue is empty
     q->head = 0;
     q->tail = 0;
     q->num_of_elem = 0;
-
-    return *q;
 }
 
 void push_queue(Queue* q, Pixel p){
-    // provera da li je pun red?
+    assert(q->num_of_elem < MAX_QUEUE_LEN);
 
     // push element at tail postition 
     (q->pixels)[q->tail] = p;
 
     // increase tail and increase num of elements in queue
     q->tail = (q->tail + 1) % MAX_QUEUE_LEN;
-    q->num_of_elem++;    
+    q->num_of_elem++;   
+    printf("ubacen el (%d, %d), br el:  %d\n", p.x, p.y, q->num_of_elem); 
 }
 
 Pixel pop_queue(Queue* q){
+    assert(q->num_of_elem > 0);
     // take element from head position
     Pixel p;
     p = (q->pixels)[q->head];

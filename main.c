@@ -26,6 +26,48 @@ void load_picture(){
 
 }
 
+int_least32_t bfs(int x, int y){
+    // initialize the lenght of the line
+    int_least32_t line_len = 0;
+
+    // initialize start pixel
+    Pixel start_p = {x, y}; 
+
+    // add pixel to queue
+    push_queue(&queue, start_p);
+
+    // set pixel as visited
+    visited[x][y] = 1;
+
+    // is_empty?
+    while(queue.num_of_elem != 0){
+        // take first element from queue
+        Pixel current_p = pop_queue(&queue);
+        // increase lenght
+        line_len++;
+
+        // check if neighbours are 1, not visited and inside matrix
+        // if so, add to queue and mark as  visited
+        for(int dx = -1; dx <= 1; dx++){
+            for(int dy = -1; dy <= 1; dy++){
+                if(dx == 0 && dy == 0) continue;     // skip current element
+
+                int xx = current_p.x + dx;
+                int yy = current_p.y + dy;
+                
+                if(xx < HEIGHT && xx >= 0 && yy < WIDTH && yy >= 0 && picture[xx][yy] == 1 && visited[xx][yy] == 0){
+                    Pixel new_p = {xx, yy};
+                    visited[xx][yy] = 1;
+                    push_queue(&queue, new_p);
+                }
+            }
+        }
+        
+    }
+
+    return line_len;
+}
+
 void find_longest_line(){
 
     // initialize checked matrix
@@ -36,52 +78,22 @@ void find_longest_line(){
     }
 
     // initialiye queue
-    queue = init_queue(&queue);
+    init_queue(&queue);
 
     // go through all not visited pixels that are 1
     for(int i = 0; i < HEIGHT; i++){
         for(int j = 0; j < WIDTH; j++){
             if(visited[i][j] == 0 && picture[i][j] == 1){
                 // start BFS on that pixel
-                bfs(i, j);
+                int_least32_t len = bfs(i, j);
+
+                // when BFS finishes check if len is bigger then the ones before
+                if(len > max_len){
+                    max_len = len;
+                }
             }
         }
     }
-}
-
-int bfs(int x, int y){
-    // initialize the lenght of the line
-    line_len = 0;
-
-    // initialize start pixel
-    Pixel start_p = {x, y}; 
-
-    // add pixel to queue
-    push_queue(&queue, start_p);
-    // set pixel as visited
-    visited[i][j] = 1;
-
-    // is_empty?
-    while(queue.num_of_elem != 0){
-        // take first element from queue
-        p1 = pop_queue(&queue);
-
-        // check if neighbours are 1, not visited and inside matrix
-        // if so, add to queue and mark as  visited
-
-        if(picture[p1.x][p1.y + 1] == 1 && visited[p1.x][p1.y + 1] == 0){
-            // assert? 
-            Pixel new_p = {p.x, p.y + 1}
-            push_queue(&queue, new_p);
-        }
-
-    }
-
-
-
-
-
-    return line_len;
 }
 
 int main(){
@@ -100,25 +112,7 @@ int main(){
 
     find_longest_line();
 
+    printf("Longest line %d pixels long\n", max_len);
+
     return 0;
-}
-// uint8 negde?
-// Rule 6.1 (required): The plain char type shall be used only for the storage
-// and use of character values. da li int_least8_t spada u to??
-
-for(){
-
-    /* 
-    1. uzmi element iz picture
-    2. proveri da li je obidjen da li je checked
-    3. ukoliko nije checked obradi ga
-    4. proveri da li je jedan -> dodaj u red
-    5. ukoliko nije jedan preksoci ga i oznaci kao posecenog
-    6. ukoliko je 1, proveri njegove susede, +1, +WIDTH, +WIDTH+1
-    
-    
-    
-    */
-
-
 }
