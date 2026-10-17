@@ -3,6 +3,8 @@
 
 #include <inttypes.h>
 #include <stdbool.h>
+#include <stddef.h>
+#include <string.h>
 
 #define MAX_QUEUE_LEN 10000
 
@@ -16,9 +18,9 @@ typedef struct queue{
 }Queue;
 
 void init_queue(Queue* q, void* buf, size_t elem_size, size_t capacity);
-bool push_queue(Queue* q, Pixel p);
-bool pop_queue(Queue* q);
-bool is_empty(Queue *q);
+bool push_queue(Queue* q, const void* elem);
+bool pop_queue(Queue* q, void* elem);
+bool is_empty(const Queue *q);
 
 #endif
 

@@ -8,6 +8,12 @@
 #define HEIGHT 5
 #define WIDTH 5
 
+// elements of queue
+typedef struct pixel{
+    int_least32_t x;
+    int_least32_t y;      // x and y coordinates of pixel
+}Pixel;
+
 static int_least8_t picture[HEIGHT][WIDTH];
 static int_least8_t visited[HEIGHT][WIDTH];
 static int_least32_t max_len = 0;
@@ -34,7 +40,7 @@ int_least32_t bfs(int x, int y){
     Pixel start_p = {x, y}; 
 
     // add pixel to queue
-    push_queue(&queue, start_p);
+    bool res = push_queue(&queue, &start_p);
 
     // set pixel as visited
     visited[x][y] = 1;
@@ -42,7 +48,8 @@ int_least32_t bfs(int x, int y){
     // is_empty?
     while(queue.num_of_elem != 0){
         // take first element from queue
-        Pixel current_p = pop_queue(&queue);
+        Pixel current_p;
+        bool result = pop_queue(&queue, &current_p);
         // increase lenght
         line_len++;
 
@@ -58,7 +65,7 @@ int_least32_t bfs(int x, int y){
                 if(xx < HEIGHT && xx >= 0 && yy < WIDTH && yy >= 0 && picture[xx][yy] == 1 && visited[xx][yy] == 0){
                     Pixel new_p = {xx, yy};
                     visited[xx][yy] = 1;
-                    push_queue(&queue, new_p);
+                    bool res = push_queue(&queue, &new_p);
                 }
             }
         }
@@ -77,8 +84,9 @@ void find_longest_line(){
         }
     }
 
+    Pixel pixels[HEIGHT*WIDTH];
     // initialiye queue
-    init_queue(&queue);
+    init_queue(&queue, pixels, sizeof(Pixel), HEIGHT*WIDTH);
 
     // go through all not visited pixels that are 1
     for(int i = 0; i < HEIGHT; i++){
