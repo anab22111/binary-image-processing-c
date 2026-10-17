@@ -1,12 +1,10 @@
 #ifndef QUEUE_H
 #define QUEUE_H
-#endif
+
 #include <inttypes.h>
 #include <stdbool.h>
 
-#define HIGHT 10
-#define WIDTH 10
-#define MAX_QUEUE_LEN (HIGHT * WIDTH)
+#define MAX_QUEUE_LEN 10000
 
 // elements of queue
 typedef struct pixel{
@@ -27,3 +25,8 @@ Queue init_queue(Queue* q);
 void push_queue(Queue* q, Pixel p);
 Pixel pop_queue(Queue* q);
 bool is_empty(Queue *q);
+
+#endif
+
+// bool norm u c23?
+// pakovanje struktura??
