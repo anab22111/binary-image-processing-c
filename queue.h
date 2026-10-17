@@ -6,23 +6,18 @@
 
 #define MAX_QUEUE_LEN 10000
 
-// elements of queue
-typedef struct pixel{
-    int_least32_t x;
-    int_least32_t y;      // x and y coordinates of pixel
-}Pixel;
-
 typedef struct queue{
-    Pixel pixels[MAX_QUEUE_LEN];
-    int_least32_t head;
-    int_least32_t tail;
-    int_least32_t num_of_elem;
-    //int_least32_t max_len;  ????
+    unsigned char* buffer;
+    size_t elem_size;
+    size_t head;
+    size_t tail;
+    size_t capacity;
+    size_t num_of_elem;
 }Queue;
 
-void init_queue(Queue* q);
-void push_queue(Queue* q, Pixel p);
-Pixel pop_queue(Queue* q);
+void init_queue(Queue* q, void* buf, size_t elem_size, size_t capacity);
+bool push_queue(Queue* q, Pixel p);
+bool pop_queue(Queue* q);
 bool is_empty(Queue *q);
 
 #endif
