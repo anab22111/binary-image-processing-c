@@ -1,4 +1,4 @@
-// Napraviti modul koji predstavlja red. MOdul izvesti kao staticku biblioteku.
+// Napraviti modul koji predstavlja red. Modul izvesti kao staticku biblioteku.
 #include "queue.h"
 #include <string.h>
 #include <assert.h>

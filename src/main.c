@@ -1,5 +1,5 @@
 /* 
-   ANA BUDIMIROVIC RA67/2023
+   ANA BUDIMIROVIĆ RA67/2023
 */
 
 /* 
@@ -43,11 +43,19 @@
         2. Napravljen fajl gde je upisana matrica 5x5, zatim promenjen #define da matrica bude 6x6. Pokrenuta main.c datoteka 
         ispisano File %s is too short. i program je završen.
 
-    - razne slike/matrice:
-    
-    - testiranje queue modula:
-        
+    - testiranje queue modula - napravljena je test skripta za proveru rada queue modula
+        1. Modul radi ukoliko se za tip podataka koji se smeštaju u red uzme int, char,...
+        2. Ukoliko se popuni kapacitet reda, funkcija push_queue() vraća FALSE i novi element se ne ubacuje
+        3. Ukoliko je red prazan funkcija pop_queue() vraća FALSE 
+        4. Head i tail se pomeraju kako treba, nema izlaska van granica
 
+    - razne slike/matrice - za sledeće situacije program je pokazao tačne rezultate:
+        1. Dijagonala i jedna i druga
+        2. Matrica samo nula
+        3. Matrica sve jedinice
+        4. Matrica gde postoji vise linija iste dužine 
+        5. Matrica koja ima liniju u obliku slova U, L
+        6. Razne opcije korišćenjem rand funkcije
 */
 
 
