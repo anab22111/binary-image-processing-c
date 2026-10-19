@@ -4,9 +4,9 @@
 #include "config.h"
 
 void create_bin_picture(){
-    int_least8_t picture[HEIGHT][WIDTH] = {
-        {1, 1, 1, 1, 0},
-        {0, 1, 0, 1, 0},
+    uint_least8_t picture[HEIGHT][WIDTH] = {
+        {0, 0, 0, 0, 1},
+        {1, 0, 0, 1, 0},
         {0, 0, 1, 0, 0},
         {0, 1, 0, 0, 0},
         {1, 1, 1, 1, 1}
@@ -20,8 +20,12 @@ void create_bin_picture(){
     }
 
     size_t bytes = fwrite(picture, sizeof(int_least8_t), HEIGHT * WIDTH, file);
-    assert(bytes == HEIGHT*WIDTH);
     fclose(file);
+
+    if (bytes != HEIGHT * WIDTH){
+        printf("File %s is too short.\n", FILE_NAME);
+        return;
+    }
 }
 
 int main(){

@@ -4,9 +4,6 @@
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <string.h>
-
-#define MAX_QUEUE_LEN 10000
 
 typedef struct queue{
     unsigned char* buffer;
@@ -23,6 +20,3 @@ bool pop_queue(Queue* q, void* elem);
 bool is_empty(const Queue *q);
 
 #endif
-
-// bool norm u c23?
-// pakovanje struktura??

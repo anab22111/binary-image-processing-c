@@ -1,107 +1,92 @@
-#include "queue.h"
-#include "config.h"
+/* 
+   ANA BUDIMIROVIC RA67/2023
+*/
+
+/* 
+    Opis zadatka: 
+    Napraviti modul koji predstavlja red. Modul izvesti kao statičku biblioteku. 
+    Napisati program koji učitava sliku iz datoteke u formi matrice nula i jedinica. 
+    Zatim realizovati modul koji pronalazi najdužu liniju u slici i vraća njenu dužinu u pikselima. 
+    Uzeti u obzir da je na pretpostavljenom namenskom procesoru maks dubina poziva funkcije 4.
+*/
+
+/* 
+    Rešenje zadatka:
+    Napravljen je modul koji predstavlja red (queue.c). Modul sadrži strukturu reda i potrebne funkcije za upravljanje istim.
+    Implementiran je na takav način da programer može da napravi red od elemenata bilo kog tipa. Prema tome, pri inicijalizaciji
+    je potrebno proslediti niz elemenata, veličinu pojedinačnog elementa i ukupan broj elemenata. Prosleđivanje već napravljenog
+    niza je potrebno kako bi se izbegla dinamička alokacija memorije (zbog namenskog procesora) i kako ne bi u startu zauzimali
+    neki maksimalni broj elemenata u nizu (nepotrebno zauzimanje memorije koja se neće korisiti, ukoliko ima manje elemenata od maks).
+    U modulu je red implementiran na način da sadrži dodatnu promenljivu koja čuva informaciju o broju elemenata u redu, tako da se 
+    mogu iskoristiti sva mesta u redu. Ovde je izabran kriterijum da program radi što brže, a kriterijum da ima što manje memorije nije
+    ispunjen jer je dodata jedna promenljiva u strukturu.
+
+    Učitava se slika iz binarne datoteke, koja je napravljena pokretanjem create_picture.c modula. U sliku se upisuju samo 0 ili 1, te je
+    korišćen najmanji tip na određenoj arhitekturi to je uint_least8_t. Main.c i create_pictue.c uključuju config.h zaglavlje, 
+    u kom su definisana visina, širina i naziv slike, i naspram njih posle određen tip za promenljive koje predstavljaju koordinate slike i 
+    dužinu linije. Na ovaj način se štedi memorija ukoliko je neka slika poprilično mala. Ovaj proces je urađen korišćenjem
+    pretprocesorskih direktiva.
+    
+    Za algoritam pronalaženja najduže linije, korišćen je BFS algoritam, zbog kog je i napravljena dodatna matrica visited, za piksele koji
+    su već posećeni u algoritmu. Druga opcija je bila prepisivaje vrednosti u matricu ulazne slike, međutim radi očuvanja ulazne slike
+    izabrano je pravljenje matrice visited. Pod najdužom linijom u slici se podrazumeva najveća komponenta jedinica u slici, koja 
+    je povezana. Funkcija longest_line() vraća vrednost najduže linije u slici. Kako bi bilo sprovedeno pamćenje obiđenih jedinica u slici
+    definisana je struktura Pixel, koja u sebi sadrži koordinate date jedinice.
+
+    Maksimalna dubina poziva funkcija je 4: main() -> find_longest_line() -> push_queue()/pop_queue() -> memcpy()
+*/
+
+/* 
+    Testiranje:
+    - greške koje se tiču fajla:
+        1. Otvaranje nepostojećeg fajla - Ispisivanje greške: Couldn't open file. Odmah završetak programa.
+        2. Napravljen fajl gde je upisana matrica 5x5, zatim promenjen #define da matrica bude 6x6. Pokrenuta main.c datoteka 
+        ispisano File %s is too short. i program je završen.
+
+    - razne slike/matrice:
+    
+    - testiranje queue modula:
+        
+
+*/
+
+
+#include "line.h"
 #include <stdio.h>
 #include <assert.h>
 
-// elements of queue
-typedef struct pixel{
-    coord_t x;
-    coord_t y;      // x and y coordinates of pixel
-}Pixel;
+static uint_least8_t picture[HEIGHT][WIDTH];
+static uint_least8_t visited[HEIGHT][WIDTH];
 
-static int_least8_t picture[HEIGHT][WIDTH];
-static int_least8_t visited[HEIGHT][WIDTH];
-static len_t max_len = 0;
-static Queue queue;
-
-void load_picture(){
+bool load_picture(){
     FILE* file;
     printf("Reading from file %s.\n", FILE_NAME);
 
     file = fopen(FILE_NAME, "rb");
-    if (file != NULL)
-	{   
-        size_t elements_read = fread(picture, sizeof(int_least8_t), HEIGHT*WIDTH, file);
-        assert(elements_read == HEIGHT * WIDTH);
-	}
+    if (file == NULL)
+	{   printf("Couldn't open file.\n");
+        return false;
+    }
 
+	size_t elements_read = fread(picture, sizeof(uint_least8_t), HEIGHT*WIDTH, file);
     fclose(file);
-}
 
-int_least32_t bfs(int x, int y){
-    // initialize the lenght of the line
-    int_least32_t line_len = 0;
-
-    // initialize start pixel
-    Pixel start_p = {x, y}; 
-
-    // add pixel to queue
-    bool res = push_queue(&queue, &start_p);
-
-    // set pixel as visited
-    visited[x][y] = 1;
-
-    // is_empty?
-    while(!is_empty(&queue)){
-        // take first element from queue
-        Pixel current_p;
-        bool result = pop_queue(&queue, &current_p);
-        // increase lenght
-        line_len++;
-
-        // check if neighbours are 1, not visited and inside matrix
-        // if so, add to queue and mark as  visited
-        for(int dx = -1; dx <= 1; dx++){
-            for(int dy = -1; dy <= 1; dy++){
-                if(dx == 0 && dy == 0) continue;     // skip current element
-
-                int xx = current_p.x + dx;
-                int yy = current_p.y + dy;
-                
-                if(xx < HEIGHT && xx >= 0 && yy < WIDTH && yy >= 0 && picture[xx][yy] == 1 && visited[xx][yy] == 0){
-                    Pixel new_p = {xx, yy};
-                    visited[xx][yy] = 1;
-                    bool res = push_queue(&queue, &new_p);
-                }
-            }
-        }
-        
+    if (elements_read != HEIGHT * WIDTH){
+        printf("File %s is too short.\n", FILE_NAME);
+        return false;
     }
 
-    return line_len;
-}
-
-void find_longest_line(){
-
-    // initialize checked matrix
-    for(int i = 0; i < HEIGHT; i++){
-        for(int j = 0; j < WIDTH; j++){
-            visited[i][j] = 0;
-        }
-    }
-
-    Pixel pixels[HEIGHT*WIDTH];
-    // initialiye queue
-    init_queue(&queue, pixels, sizeof(Pixel), HEIGHT*WIDTH);
-
-    // go through all not visited pixels that are 1
-    for(int i = 0; i < HEIGHT; i++){
-        for(int j = 0; j < WIDTH; j++){
-            if(visited[i][j] == 0 && picture[i][j] == 1){
-                // start BFS on that pixel
-                int_least32_t len = bfs(i, j);
-
-                // when BFS finishes check if len is bigger then the ones before
-                if(len > max_len){
-                    max_len = len;
-                }
-            }
-        }
-    }
+    return true;
 }
 
 int main(){
-    load_picture();
+
+    if(!load_picture()){
+        printf("Exiting program...");
+        return 0;
+    }
+
+
 
     printf("Loaded picture: \n");
 
@@ -114,9 +99,9 @@ int main(){
 
     printf("Start picture processing...\n");
 
-    find_longest_line();
+    len_t final_length = find_longest_line(picture, visited);
 
-    printf("\nLongest line is %" PRINT_LEN " pixels long.\n", max_len);
+    printf("\nLongest line is %" PRINT_LEN " pixels long.\n", final_length);
 
     return 0;
 }
