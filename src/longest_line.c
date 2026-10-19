@@ -56,12 +56,12 @@ len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][
                         for(int dy = -1; dy <= 1; dy++){
                             if(dx == 0 && dy == 0) continue;     // skip current element
 
-                            int x = current_p.x + dx;
-                            int y = current_p.y + dy;
+                            int row = current_p.x + dx;
+                            int col = current_p.y + dy;
                             
-                            if(x < HEIGHT && x >= 0 && y < WIDTH && y >= 0 && picture[x][y] == 1 && visited[x][y] == 0){
-                                Pixel new_p = {x, y};
-                                visited[x][y] = 1;
+                            if(row < HEIGHT && row >= 0 && col < WIDTH && col >= 0 && picture[row][col] == 1 && visited[row][col] == 0){
+                                Pixel new_p = {row, col};
+                                visited[row][y] = 1;
                                 result = push_queue(&queue, &new_p);
                                 assert(result);
                             }

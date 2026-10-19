@@ -27,8 +27,6 @@ void create_bin_picture(){
     bytes = fwrite(picture, sizeof(int_least8_t), HEIGHT * WIDTH, file);
     
  */
-    
-    
 
     for(int i = 0; i < HEIGHT*WIDTH; i++){   
         uint_least8_t val = rand()%2;
@@ -42,9 +40,4 @@ void create_bin_picture(){
         printf("File %s is too short.\n", FILE_NAME);
         return;
     }
-}
-
-int main(){
-    create_bin_picture();
-    return 0;
 }

@@ -1,4 +1,3 @@
-// Napraviti modul koji predstavlja red. Modul izvesti kao staticku biblioteku.
 #include "queue.h"
 #include <string.h>
 #include <assert.h>
@@ -24,8 +23,8 @@ bool push_queue(Queue* q, const void* element){
     if (q->num_of_elem == q->capacity) return false;
 
     // push element at tail postition 
-    memcpy(q->buffer + (q->tail) * (q->elem_size), element, q->elem_size);
-   
+    memcpy(&q->buffer[q->tail * q->elem_size], element, q->elem_size);
+
     // increase tail
     if(++q->tail >= q->capacity) q->tail = 0;
 
@@ -42,7 +41,7 @@ bool pop_queue(Queue* q, void* element){
     if(q->num_of_elem == 0) return false;
 
     // take element from head position
-    memcpy(element, q->buffer + (q->head)*(q->elem_size), q->elem_size);
+    memcpy(element, &q->buffer[q->tail * q->elem_size], q->elem_size);
     
     // increase head
     if (++q->head == q->capacity) q->head = 0;

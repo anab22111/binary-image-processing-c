@@ -1,6 +1,5 @@
 #ifndef CONFIG_H
 #define CONFIG_H
-
 #include <stdint.h>
 
 #define FILE_NAME "picture/picture.bin"

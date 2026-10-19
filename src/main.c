@@ -37,6 +37,18 @@
 */
 
 /* 
+    MISRA pravila
+    
+    - 5.7 No identifier name should be reused. Ovo pravilo nije ispoštovano u for petljama gde su promenljive i, j, iz razloga
+    što je pravilo samo preporuka, a kod je čistiji sa inicijaliyacijom promenljivih unutar for petlje.
+
+    - 20.9 The input/output library <stdio.h> shall not be used in production code. Pravilo nije ispoštovano, jer je potrebno proveriti 
+    rezultate programa tako što se ispisuju na ekran. Mogao je biti upis u fajl međutim to bi bio dodatan utrošak memorije. Takođe
+    ključne funkcije - funkcije za red i za pronalazak najduže linije u sebi ne sadrže printf/scanf...
+
+*/
+
+/* 
     Testiranje:
     - greške koje se tiču fajla:
         1. Otvaranje nepostojećeg fajla - Ispisivanje greške: Couldn't open file. Odmah završetak programa.
@@ -57,8 +69,6 @@
         5. Matrica koja ima liniju u obliku slova U, L
         6. Razne opcije korišćenjem rand funkcije
 */
-
-
 #include "line.h"
 #include <stdio.h>
 #include <assert.h>
@@ -66,7 +76,7 @@
 static uint_least8_t picture[HEIGHT][WIDTH];
 static uint_least8_t visited[HEIGHT][WIDTH];
 
-bool load_picture(){
+static bool load_picture(void){
     FILE* file;
     printf("Reading from file %s.\n", FILE_NAME);
 
@@ -87,16 +97,15 @@ bool load_picture(){
     return true;
 }
 
-int main(){
+int main(void){
+
 
     if(!load_picture()){
         printf("Exiting program...");
         return 0;
     }
 
-
-
-    printf("Loaded picture: \n");
+    printf("\nLoaded picture: \n");
 
     for(int i = 0; i < HEIGHT; i++){
         for(int j = 0; j < WIDTH; j++){
