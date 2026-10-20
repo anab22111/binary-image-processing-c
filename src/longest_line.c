@@ -9,8 +9,10 @@ typedef struct pixel{
 
 len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][WIDTH]){
     // initialize checked matrix
-    for(int i = 0; i < HEIGHT; i++){
-        for(int j = 0; j < WIDTH; j++){
+    for (int i = 0; i < HEIGHT; i++)
+    {
+        for (int j = 0; j < WIDTH; j++)
+        {
             visited[i][j] = 0;
         }
     }
@@ -22,9 +24,12 @@ len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][
     len_t best = 0;
 
     // go through all not visited pixels that are 1
-    for(int i = 0; i < HEIGHT; i++){
-        for(int j = 0; j < WIDTH; j++){
-            if(visited[i][j] == 0 && picture[i][j] == 1){
+    for (int i = 0; i < HEIGHT; i++)
+    {
+        for (int j = 0; j < WIDTH; j++)
+        {
+            if (visited[i][j] == 0 && picture[i][j] == 1)
+            {
 
                 // start BFS on that pixel
 
@@ -42,7 +47,8 @@ len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][
                 visited[i][j] = 1;
 
                 // is_empty?
-                while(!is_empty(&queue)){
+                while (!is_empty(&queue))
+                {
                     // take first element from queue
                     Pixel current_p;
                     result = pop_queue(&queue, &current_p);
@@ -52,14 +58,17 @@ len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][
 
                     // check if neighbours are 1, not visited and inside matrix
                     // if so, add to queue and mark as  visited
-                    for(int dx = -1; dx <= 1; dx++){
-                        for(int dy = -1; dy <= 1; dy++){
-                            if(dx == 0 && dy == 0) continue;     // skip current element
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        for (int dy = -1; dy <= 1; dy++)
+                        {
+                            if (dx == 0 && dy == 0) continue;     // skip current element
 
                             int row = current_p.x + dx;
                             int col = current_p.y + dy;
                             
-                            if(row < HEIGHT && row >= 0 && col < WIDTH && col >= 0 && picture[row][col] == 1 && visited[row][col] == 0){
+                            if (row < HEIGHT && row >= 0 && col < WIDTH && col >= 0 && picture[row][col] == 1 && visited[row][col] == 0)
+                            {
                                 Pixel new_p = {row, col};
                                 visited[row][col] = 1;
                                 result = push_queue(&queue, &new_p);
@@ -71,7 +80,7 @@ len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][
                 }
 
                 // when BFS finishes check if len is bigger then the ones before
-                if(line_len > best) best = line_len;
+                if (line_len > best) best = line_len;
             }
         }
     }

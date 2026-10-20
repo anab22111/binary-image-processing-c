@@ -101,13 +101,15 @@ static bool load_picture(void){
 	size_t elements_read = fread(picture, sizeof(uint_least8_t), HEIGHT*WIDTH, file);
     fclose(file);
 
-    if (elements_read != HEIGHT * WIDTH){
+    if (elements_read != HEIGHT * WIDTH)
+    {
         printf("File %s is too short.\n", FILE_NAME);
         return false;
     }
 
-    if(elements_read == 0){
-        printf("No bytes were read from %s...\n", FILE_NAME);
+    if (elements_read == 0)
+    {
+        printf("No bytes were read from %s.\n", FILE_NAME);
         return false;
     }
 
@@ -116,16 +118,18 @@ static bool load_picture(void){
 
 int main(void){
 
-
-    if(!load_picture()){
+    if (!load_picture())
+    {
         printf("Exiting program...\n");
         return 0;
     }
 
     printf("\nLoaded picture: \n");
 
-    for(int i = 0; i < HEIGHT; i++){
-        for(int j = 0; j < WIDTH; j++){
+    for (int i = 0; i < HEIGHT; i++)
+    {
+        for (int j = 0; j < WIDTH; j++)
+        {
             printf("%d ", picture[i][j]);
         }
         printf("\n");

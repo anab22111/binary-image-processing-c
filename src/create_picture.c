@@ -8,7 +8,8 @@
 void create_bin_picture(){
     FILE* file;
     file = fopen(FILE_NAME, "wb");
-    if(file == NULL){
+    if (file == NULL)
+    {
         printf("Couldn't open/create file %s", FILE_NAME);
         return;
     }
@@ -16,7 +17,8 @@ void create_bin_picture(){
     size_t bytes = 0;
 
 
-    /* uint_least8_t picture[HEIGHT][WIDTH] = {
+    /* uint_least8_t picture[HEIGHT][WIDTH] = 
+    {
         {0, 0, 1, 1, 1},
         {0, 0, 0, 0, 1},
         {0, 0, 0, 0, 0},
@@ -28,7 +30,8 @@ void create_bin_picture(){
     
  */
 
-    for(int i = 0; i < HEIGHT*WIDTH; i++){   
+    for (int i = 0; i < HEIGHT*WIDTH; i++)
+    {   
         uint_least8_t val = rand()%2;
 
         bytes += fwrite(&val, sizeof(int_least8_t), 1, file);
@@ -36,7 +39,8 @@ void create_bin_picture(){
     
     fclose(file);
 
-    if (bytes != HEIGHT * WIDTH){
+    if (bytes != HEIGHT * WIDTH)
+    {
         printf("File %s is too short.\n", FILE_NAME);
         return;
     }

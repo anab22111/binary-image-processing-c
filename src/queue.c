@@ -38,7 +38,7 @@ bool pop_queue(Queue* q, void* element){
     assert(q != NULL);
     assert(element != NULL);
 
-    if(q->num_of_elem == 0) return false;
+    if (q->num_of_elem == 0) return false;
 
     // take element from head position
     memcpy(element, &q->buffer[q->tail * q->elem_size], q->elem_size);
