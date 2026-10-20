@@ -61,7 +61,7 @@ len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][
                             
                             if(row < HEIGHT && row >= 0 && col < WIDTH && col >= 0 && picture[row][col] == 1 && visited[row][col] == 0){
                                 Pixel new_p = {row, col};
-                                visited[row][y] = 1;
+                                visited[row][col] = 1;
                                 result = push_queue(&queue, &new_p);
                                 assert(result);
                             }

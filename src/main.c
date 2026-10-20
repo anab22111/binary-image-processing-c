@@ -69,6 +69,18 @@
         5. Matrica koja ima liniju u obliku slova U, L
         6. Razne opcije korišćenjem rand funkcije
 */
+
+/* 
+    Pokretanje programa:
+    - U config.h headeru postaviti veličinu sliku (HEIGHT, WIDTH), kao i ime slike.
+    - Pozicionirati se u napredni-C-projekat direktorijum i prvo pokrenuti create_picture.c modul sledećom komandom: 
+        gcc src/create_picture.c -I include -o pic
+        ./pic
+    - Nakon toga pokrenuti main.c sledećom komandom:
+        gcc src/main.c src/longes_line.c -L lib -lqueue -I include -o program
+        ./program
+
+*/
 #include "line.h"
 #include <stdio.h>
 #include <assert.h>

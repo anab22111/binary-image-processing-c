@@ -41,3 +41,10 @@ void create_bin_picture(){
         return;
     }
 }
+
+
+int main(){
+    create_bin_picture();
+
+    return 0;
+}
