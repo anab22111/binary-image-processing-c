@@ -5,7 +5,7 @@
 #include <time.h>
 #include "config.h"
 
-void create_bin_picture(){
+static void create_bin_picture(){
     FILE* file;
     file = fopen(FILE_NAME, "wb");
     if (file == NULL)
@@ -32,7 +32,7 @@ void create_bin_picture(){
 
     for (int i = 0; i < HEIGHT*WIDTH; i++)
     {   
-        uint_least8_t val = rand()%2;
+        uint_least8_t val = rand() % 2;
 
         bytes += fwrite(&val, sizeof(int_least8_t), 1, file);
     } 

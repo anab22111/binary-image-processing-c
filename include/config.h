@@ -4,12 +4,12 @@
 
 #define FILE_NAME "picture/picture.bin"
 
-#define HEIGHT 0
-#define WIDTH 0
+#define HEIGHT 5
+#define WIDTH 5
 
 #if HEIGHT <= 255 && WIDTH <= 255
     typedef uint_least8_t coord_t;
-#elif  HEIGHT <= 65536 && WIDTH <= 65536
+#elif  HEIGHT <= 65535 && WIDTH <= 65535
     typedef uint_least16_t coord_t;
 #else 
     typedef uint_least32_t coord_t;

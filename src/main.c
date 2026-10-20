@@ -77,7 +77,7 @@
         gcc src/create_picture.c -I include -o pic
         ./pic
     - Nakon toga pokrenuti main.c sledećom komandom:
-        gcc src/main.c src/longes_line.c -L lib -lqueue -I include -o program
+        gcc src/main.c src/longest_line.c -L lib -lqueue -I include -o program
         ./program
 
 */

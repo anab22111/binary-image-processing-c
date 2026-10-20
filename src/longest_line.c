@@ -8,7 +8,7 @@ typedef struct pixel{
 }Pixel;
 
 len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][WIDTH]){
-    // initialize checked matrix
+    // initialize visited matrix
     for (int i = 0; i < HEIGHT; i++)
     {
         for (int j = 0; j < WIDTH; j++)
@@ -46,7 +46,6 @@ len_t find_longest_line(uint_least8_t picture[][WIDTH], uint_least8_t visited[][
                 // set pixel as visited
                 visited[i][j] = 1;
 
-                // is_empty?
                 while (!is_empty(&queue))
                 {
                     // take first element from queue
