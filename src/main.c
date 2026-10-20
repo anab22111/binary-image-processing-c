@@ -106,6 +106,11 @@ static bool load_picture(void){
         return false;
     }
 
+    if(elements_read == 0){
+        printf("No bytes were read from %s...\n", FILE_NAME);
+        return false;
+    }
+
     return true;
 }
 
@@ -113,7 +118,7 @@ int main(void){
 
 
     if(!load_picture()){
-        printf("Exiting program...");
+        printf("Exiting program...\n");
         return 0;
     }
 
